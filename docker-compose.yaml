@@ -1,0 +1,15 @@
+services:
+  frankenphp:
+    image: dunglas/frankenphp:latest
+    container_name: frankenphp
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ~/Public:/app:Z
+      - ./Caddyfile:/etc/frankenphp/Caddyfile:ro
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+    tty: true
+    restart: always
