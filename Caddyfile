@@ -13,8 +13,8 @@
     # Die 'route' Anweisung stellt sicher, dass diese Anweisungen nur ausgeführt werden, 
     # wenn der Matcher '@subdomain' zutrifft und stoppt danach die Verarbeitung.
     route @subdomain {
-        # Setzt das Root-Verzeichnis dynamisch auf z.B. /app/foo/public
-        root * /app/{re.subdomain.1}/public
+        # Setzt das Root-Verzeichnis dynamisch auf z.B. /var/www/html/foo/public
+        root * /var/www/html/{re.subdomain.1}/public
         
         # Startet FrankenPHP (ersetzt php_server und file_server)
         # Die 'file_server' ist in 'php_server' für statische Dateien enthalten.
@@ -31,7 +31,7 @@
     @subdomain header_regexp Host ^([^.]+)\.lan$
 
     route @subdomain {
-        root * /app/{re.subdomain.1}/
+        root * /var/www/html/{re.subdomain.1}/
         
         php_server
     }
